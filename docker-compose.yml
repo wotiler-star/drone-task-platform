@@ -1,0 +1,25 @@
+# PostGIS 一键启动（附近飞手空间查询的数据库）
+# 用法：docker compose up -d
+# 启动后设置 apps/api 的环境变量 DATABASE_URL 即可启用 PostGIS：
+#   DATABASE_URL=postgresql://drone:drone@localhost:5432/drone
+services:
+  postgis:
+    image: postgis/postgis:15-3.4-alpine
+    container_name: drone-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: drone
+      POSTGRES_PASSWORD: drone
+      POSTGRES_DB: drone
+    ports:
+      - "5432:5432"
+    volumes:
+      - drone_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drone -d drone"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  drone_pgdata:

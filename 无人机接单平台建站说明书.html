@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无人机接单平台网站建设项目 · 建站说明书</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --panel:#ffffff; --ink:#1a2232; --sub:#5b6577; --line:#e6ebf2;
+    --brand:#1f6feb; --brand2:#0aa5a5; --accent:#f59e0b; --danger:#e5484d;
+    --ok:#12a150; --chip:#eef4ff; --shadow:0 2px 14px rgba(20,40,80,.06);
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px 80px}
+  /* Cover */
+  .cover{background:linear-gradient(135deg,#0d1b3e 0%,#1f6feb 55%,#0aa5a5 100%);
+    color:#fff;border-radius:0 0 28px 28px;padding:64px 48px 54px;margin-bottom:34px;
+    position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(20,60,140,.22)}
+  .cover:after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);border-radius:50%}
+  .cover .kicker{letter-spacing:3px;font-size:13px;opacity:.85;margin-bottom:14px}
+  .cover h1{font-size:40px;line-height:1.2;margin:0 0 16px;font-weight:800}
+  .cover p{font-size:16px;max-width:660px;opacity:.94;margin:0}
+  .cover .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .cover .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(4px)}
+  /* Sections */
+  h2{font-size:25px;margin:52px 0 6px;padding-top:14px;font-weight:800;
+    display:flex;align-items:center;gap:12px;scroll-margin-top:20px}
+  h2 .n{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;
+    justify-content:center;font-size:17px;flex:none;box-shadow:var(--shadow)}
+  h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;color:#12203a}
+  h4{font-size:15.5px;margin:18px 0 6px;font-weight:700;color:#2a3550}
+  .lead{color:var(--sub);font-size:15px;margin:2px 0 18px;border-left:3px solid var(--brand);
+    padding-left:14px}
+  p{margin:10px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:16px 0;box-shadow:var(--shadow)}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{font-family:var(--mono);background:#eef2f8;padding:1.5px 6px;border-radius:6px;
+    font-size:13px;color:#0b3d91}
+  a{color:var(--brand);text-decoration:none}
+  /* Table of contents */
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 26px;
+    box-shadow:var(--shadow);columns:2;column-gap:40px}
+  .toc a{display:block;padding:5px 0;color:#2a3550;font-size:14.5px;break-inside:avoid}
+  .toc a:hover{color:var(--brand)}
+  .toc a b{display:inline-block;width:26px;color:var(--brand);font-weight:700}
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px;
+    background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef3fb;font-weight:700;color:#1b2c4d;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f8fbff}
+  .rank{font-weight:800;color:var(--brand);text-align:center}
+  /* chips / tags */
+  .tag{display:inline-block;background:var(--chip);color:#1e56c7;border:1px solid #d6e4ff;
+    padding:2px 10px;border-radius:999px;font-size:12px;margin:2px 4px 2px 0;font-weight:600}
+  .tag.g{background:#e8f7ee;color:#0f7a3d;border-color:#c3ecd2}
+  .tag.o{background:#fff3e0;color:#b26a00;border-color:#ffe0b2}
+  .tag.p{background:#f3ebff;color:#6b34c9;border-color:#e2d3ff}
+  /* feature grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    box-shadow:var(--shadow)}
+  .feat h4{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .feat .ic{width:30px;height:30px;border-radius:9px;background:var(--chip);display:inline-flex;
+    align-items:center;justify-content:center;font-size:16px;flex:none}
+  .feat p{margin:0;color:var(--sub);font-size:13.6px}
+  /* callouts */
+  .note{border-left:4px solid var(--brand);background:#eef4ff;border-radius:0 12px 12px 0;
+    padding:14px 18px;margin:16px 0}
+  .note.ok{border-color:var(--ok);background:#eaf7ef}
+  .note.warn{border-color:var(--accent);background:#fff6e8}
+  .note b{color:#1b2c4d}
+  /* stack layers */
+  .layer{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+  .layer .lb{flex:none;width:130px;font-weight:800;color:#12203a}
+  .layer .lb small{display:block;color:var(--sub);font-weight:500;font-size:12px;margin-top:3px}
+  .layer .lc{flex:1}
+  /* svg holder */
+  .figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;
+    margin:18px 0;box-shadow:var(--shadow);overflow-x:auto}
+  .figure figcaption{text-align:center;color:var(--sub);font-size:13px;margin-top:10px}
+  /* roadmap */
+  .phase{border-left:3px solid var(--brand);padding:2px 0 2px 20px;margin:0 0 4px;position:relative}
+  .phase:before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;
+    background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand)}
+  .divider{height:1px;background:var(--line);margin:40px 0}
+  .foot{text-align:center;color:var(--sub);font-size:13px;margin-top:50px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  @media(max-width:780px){
+    .grid,.grid.g3,.toc{grid-template-columns:1fr;columns:1}
+    .cover{padding:44px 26px}.cover h1{font-size:30px}.wrap{padding:0 14px 60px}
+    .layer{flex-direction:column}.layer .lb{width:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="kicker">PROJECT SPECIFICATION · 建站说明书</div>
+  <h1>无人机接单平台<br>网站建设项目建站说明书</h1>
+  <p>一份面向全球对标、可直接落地执行的技术与产品方案。涵盖全球 Top 20 同类平台调研、功能复刻清单、前后端技术栈与架构设计、SEO/GEO 优化方案，以及为后期移动端 App 预留的架构基础。</p>
+  <div class="meta">
+    <span>版本 v1.0</span>
+    <span>2026-07-25</span>
+    <span>全栈 · Web + App</span>
+    <span>SEO / GEO 优先</span>
+    <span>可执行开发蓝图</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#s1"><b>01</b>项目概述与定位</a>
+  <a href="#s2"><b>02</b>全球 Top 20 平台调研</a>
+  <a href="#s3"><b>03</b>可复刻功能清单</a>
+  <a href="#s4"><b>04</b>技术栈选型</a>
+  <a href="#s5"><b>05</b>系统架构设计</a>
+  <a href="#s6"><b>06</b>数据库与数据模型</a>
+  <a href="#s7"><b>07</b>SEO 与 GEO 优化方案</a>
+  <a href="#s8"><b>08</b>移动端 App 架构规划</a>
+  <a href="#s9"><b>09</b>安全 · 合规 · 支付</a>
+  <a href="#s10"><b>10</b>开发路线图与里程碑</a>
+  <a href="#s11"><b>11</b>部署运维与成本估算</a>
+</nav>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1"><span class="n">1</span>项目概述与定位</h2>
+<p class="lead">打造一个连接"需求方（企业/个人）"与"持证飞手/无人机服务商"的双边交易平台，通过智能撮合、担保交易、数据交付与合规验证，成为无人机服务领域的"滴滴 + 上传下载 + 数据云"。</p>
+
+<div class="card">
+<h3>1.1 平台定位</h3>
+<p>对标全球头部平台（Zeitview、Droners.io、DroneDeploy 等），本平台采用<strong>"交易撮合 + SaaS 数据交付 + 合规信任"三位一体</strong>的复合模式，区别于单一中介或单一软件工具：</p>
+<ul>
+  <li><b>交易撮合层</b>：需求方发单 → AI 智能匹配 → 飞手接单 → 担保支付 → 成果交付 → 评价。</li>
+  <li><b>数据交付层</b>：航线规划、成果上传、2D/3D/热成像建图、在线标注与报告生成。</li>
+  <li><b>信任合规层</b>：飞手资质/保险审核、数字信任凭证、二维码即时核验、空域与法规提示。</li>
+</ul>
+</div>
+
+<div class="grid g3">
+  <div class="feat"><h4><span class="ic">🎯</span>核心用户</h4><p>需求方（房产、建筑、农业、能源、影视、活动、保险、政府）；供给方（持证飞手、无人机服务公司）；平台运营与审核方。</p></div>
+  <div class="feat"><h4><span class="ic">💰</span>盈利模式</h4><p>交易佣金（8%–15%）、SaaS 订阅（飞手/企业会员）、增值服务（保险、加急、数据存储、AI 分析）、企业定制项目抽成、广告与排名。</p></div>
+  <div class="feat"><h4><span class="ic">🌍</span>服务范围</h4><p>先中文市场（国内城市网格），预留多语言/多币种，架构支持全球化扩张与跨境结算。</p></div>
+</div>
+
+<h3>1.2 项目目标（可量化）</h3>
+<table>
+<thead><tr><th style="width:26%">维度</th><th>目标</th></tr></thead>
+<tbody>
+<tr><td>技术架构</td><td>前后端分离、微服务可拆分、单体起步；核心接口 P95 &lt; 300ms；支持水平扩容至十万级飞手/百万级订单。</td></tr>
+<tr><td>SEO</td><td>SSR/SSG 首屏可爬取；城市×行业程序化落地页 5,000+；核心词 3–6 个月进入搜索前列。</td></tr>
+<tr><td>GEO（生成式引擎优化）</td><td>被 ChatGPT / 文心 / Perplexity / Google AI Overviews 引用；结构化数据 + 权威可引用段落全覆盖。</td></tr>
+<tr><td>移动端</td><td>Web 与 App 共享后端 API 与设计系统；App 上线周期 ≤ Web 上线后 3 个月。</td></tr>
+<tr><td>合规</td><td>飞手资质/保险 100% 核验；订单担保交易；数据加密与隐私合规（等保 2.0 / GDPR 预留）。</td></tr>
+</tbody>
+</table>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2"><span class="n">2</span>全球 Top 20 同类平台调研</h2>
+<p class="lead">调研覆盖两大阵营：① 接单撮合 / 服务市场类（Marketplace）；② 数据处理 / SaaS 平台类（Data & Analytics）。头部平台 Zeitview 拥有全球最大飞手网络（80,000+ 飞手、70+ 国家、每 5 分钟完成一次巡检）。</p>
+
+<h3>2.1 全球 Top 20 平台总览</h3>
+<table>
+<thead><tr><th class="rank">#</th><th style="width:16%">平台</th><th style="width:13%">类型/地区</th><th>核心优势与特色功能</th></tr></thead>
+<tbody>
+<tr><td class="rank">1</td><td><b>Zeitview</b>（原 DroneBase）</td><td>撮合+SaaS · 美/全球</td><td>全球最大飞手网络（8万+，70+国）；标准化任务模板 + KML 航线；飞手 App 集成 DJI SDK 自动飞行；AI 异常检测 + 人工分析师双审；Property Insights 门户，热成像/RGB/多光谱、3D 建模与分级报告。</td></tr>
+<tr><td class="rank">2</td><td><b>Droners.io</b></td><td>撮合 · 美/全球</td><td>"全球最大商业飞手网络"；发单即匹配本地飞手；报价与作品集对比、飞手在线聊天；资质核验；成果确认后担保支付；按行业标签细分（房产、农业、影视、巡检…）。</td></tr>
+<tr><td class="rank">3</td><td><b>Drone People</b></td><td>撮合 · 全球</td><td>AI 任务规划器；行业首创<strong>合规验证引擎</strong>（对接 FAA/CAA 官方数据库）；W3C 标准<strong>数字信任令牌</strong>；二维码现场即时核验；多报价竞标 + 托管担保支付。</td></tr>
+<tr><td class="rank">4</td><td><b>ProShoot</b></td><td>撮合 · 全球</td><td>飞手保留 90%+ 收入；按<strong>城市 SEO 落地页</strong>（100+ 国、几十个城市）；客户验证过滤低质需求；自动即时结算；按项目类型明码标价。</td></tr>
+<tr><td class="rank">5</td><td><b>GlobalDroneSystem</b></td><td>撮合 · 全球</td><td>托管担保支付；AI 许可证自动核验；文档保险库；DJI 数据分析；飞行前天气；48 国无人机法规库；二维码飞手 ID；同日响应、2 天到账。</td></tr>
+<tr><td class="rank">6</td><td><b>DroneDeploy</b></td><td>SaaS · 美/全球</td><td>实时 <strong>Live Map</strong> 边飞边拼图；庞大 App Market 集成生态；RGB/热成像/多光谱多传感器；2D 正射/3D 模型/热力图；PDF 问题报告、在线标注协作；对接 AutoCAD、BIM、Slack、GIS。</td></tr>
+<tr><td class="rank">7</td><td><b>Pix4D</b></td><td>SaaS · 瑞士</td><td>专业摄影测量引擎（Pix4Dmapper/matic）；高精度点云与正射；测绘、建筑、应急行业标准工具链。</td></tr>
+<tr><td class="rank">8</td><td><b>Propeller Aero</b></td><td>SaaS · 澳/全球</td><td>测量级高精度 3D；<strong>体积测量 / 土方计算</strong>；PPK/GCP 精度控制；建筑与矿业进度可视化。</td></tr>
+<tr><td class="rank">9</td><td><b>Skycatch</b></td><td>SaaS · 美</td><td>建筑工地实时高精测绘；边缘计算快速出图；与工程机械/BIM 协同。</td></tr>
+<tr><td class="rank">10</td><td><b>Aerobotics</b></td><td>SaaS · 南非</td><td>专注农业（果园/葡萄园）；无人机 + 卫星影像融合；单株树健康、产量预测、病虫害早期预警。</td></tr>
+<tr><td class="rank">11</td><td><b>Taranis</b></td><td>SaaS · 以色列</td><td>超高分辨率影像 + AI；识别杂草、病害、缺素等具体威胁；出田前给出精准处方。</td></tr>
+<tr><td class="rank">12</td><td><b>Sentera</b></td><td>SaaS · 美</td><td>自研传感器 + 分析；杂草压力图、氮素变率；与农艺服务商网络协同。</td></tr>
+<tr><td class="rank">13</td><td><b>FlytBase</b></td><td>SaaS · 印/美</td><td>自主飞行；<strong>机巢 Drone-in-a-Box</strong>；多机协同调度；开放 API/SDK 供二次开发，工业级自动化。</td></tr>
+<tr><td class="rank">14</td><td><b>Airdata UAV</b></td><td>SaaS · 美</td><td>机队健康监控；维护保养告警；实时飞行日志与合规记录；同步 DJI/大疆飞行数据。</td></tr>
+<tr><td class="rank">15</td><td><b>Skyward</b>（Verizon）</td><td>SaaS · 美</td><td>空域情报与风险评估；自动化合规记录；企业级互联运营；蜂窝网络无人机管理。</td></tr>
+<tr><td class="rank">16</td><td><b>Aloft</b>（原 Kittyhawk）</td><td>SaaS · 美</td><td>实时空域数据；<strong>LAANC 空域授权</strong>；完整飞行日志与合规；商业飞手与运营方首选。</td></tr>
+<tr><td class="rank">17</td><td><b>Dronedesk</b></td><td>SaaS · 英</td><td>一体化机队/运营管理；DJI 飞行自动同步；任务规划、维护排程、团队协作，用户口碑第一。</td></tr>
+<tr><td class="rank">18</td><td><b>空翼智联</b></td><td>撮合 · 中国</td><td>垂直深耕电力巡检/管道测绘；AI 技能标签匹配（准确率 92%）；AR 虚拟训练成长体系；30 城飞手工作站本地化；分层保险。</td></tr>
+<tr><td class="rank">19</td><td><b>大疆飞服 DJI FlyHub</b></td><td>撮合+生态 · 中国/全球</td><td>依托大疆全系机型生态（租赁/调试/维修一体）；覆盖 200+ 国多语言结算；全流程数字化工单 + AI 航线 + 实时回传 + 电子报告；飞行数据实时监控预警；飞手福利体系。</td></tr>
+<tr><td class="rank">20</td><td><b>飞巡通</b></td><td>撮合 · 中国</td><td>小微任务专家（商拍/家庭测绘）；按任务/小时/天灵活计费、价格透明；10 分钟极速入驻；飞手社群赋能；基础责任险平台补贴 80%。</td></tr>
+</tbody>
+</table>
+
+<h3>2.2 特色功能提炼（值得复刻的"最佳实践"）</h3>
+<div class="grid">
+  <div class="feat"><h4><span class="ic">🤖</span>AI 智能撮合</h4><p>基于飞手技能标签、设备参数、地理位置、历史评分动态匹配任务（Zeitview / 空翼智联 / Drone People，准确率 92%）。</p></div>
+  <div class="feat"><h4><span class="ic">🛡️</span>担保 / 托管支付</h4><p>资金托管 Escrow，验收满意后放款，双向零风险（Droners.io / Drone People / GlobalDroneSystem）。</p></div>
+  <div class="feat"><h4><span class="ic">✅</span>合规验证引擎</h4><p>对接监管数据库核验飞手执照、无人机登记、保险；签发数字信任令牌 + 二维码现场核验（Drone People）。</p></div>
+  <div class="feat"><h4><span class="ic">🗺️</span>地图化任务与航线</h4><p>地图选点发单、KML/航点/环绕航线规划、实时 Live Map 边飞边拼图（Zeitview / DroneDeploy）。</p></div>
+  <div class="feat"><h4><span class="ic">🧊</span>数据交付与建图</h4><p>成果云端上传，自动生成 2D 正射 / 3D 模型 / 热力图 / 点云，体积与土方测量（DroneDeploy / Propeller / Pix4D）。</p></div>
+  <div class="feat"><h4><span class="ic">📄</span>在线报告与协作</h4><p>在线标注、缺陷分级、PDF 报告一键生成、多方评论与共享（Zeitview / DroneDeploy）。</p></div>
+  <div class="feat"><h4><span class="ic">🌐</span>城市化 SEO 落地页</h4><p>"城市 + 行业"程序化落地页矩阵，覆盖长尾本地搜索（ProShoot / Droners.io）。</p></div>
+  <div class="feat"><h4><span class="ic">⭐</span>作品集 + 评价体系</h4><p>飞手作品集、报价对比、双向评价与保险额度公示，建立信任（Droners.io）。</p></div>
+  <div class="feat"><h4><span class="ic">📡</span>空域 / 天气 / 法规</h4><p>飞行前天气、空域情报、LAANC 授权、分国法规库，降低作业风险（Aloft / Skyward / GlobalDroneSystem）。</p></div>
+  <div class="feat"><h4><span class="ic">🎓</span>飞手成长体系</h4><p>AR 训练、导师制、飞行小时兑换、社群与福利，提升供给侧留存（空翼智联 / 飞巡通 / 大疆飞服）。</p></div>
+  <div class="feat"><h4><span class="ic">🧰</span>机队与维护管理</h4><p>机队健康、维护告警、飞行日志、设备台账，服务专业服务商（Airdata / Dronedesk）。</p></div>
+  <div class="feat"><h4><span class="ic">🔌</span>开放 API / 集成</h4><p>开放 API/SDK、App 市场、对接 BIM/CAD/GIS/Slack，构建生态（FlytBase / DroneDeploy）。</p></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3"><span class="n">3</span>可复刻功能清单（产品功能规格）</h2>
+<p class="lead">将上述最佳实践映射为本平台的功能模块，按角色与业务域组织。★ 为一期 MVP 必做，☆ 为二期增强。</p>
+
+<h3>3.1 需求方（客户）端</h3>
+<table>
+<thead><tr><th style="width:22%">模块</th><th>功能点</th><th style="width:12%">优先级</th></tr></thead>
+<tbody>
+<tr><td>发单与需求</td><td>3 分钟极速发单；地图选点/框选作业区；行业模板（房产/建筑/农业/能源/影视/巡检/活动/保险）；预算、工期、交付物规格。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>智能匹配/竞价</td><td>AI 推荐本地飞手；多飞手报价竞标；对比价格、作品集、评分、保险额度、距离。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>担保交易</td><td>资金托管；里程碑付款；验收放款；纠纷仲裁与退款。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>沟通协作</td><td>订单内即时聊天（图文/位置）；需求澄清；进度提醒（站内/短信/推送）。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>成果交付</td><td>在线查看 2D/3D/热力图/视频/报告；标注评论；下载与分享；数据云存储。</td><td><span class="tag o">☆ 二期</span></td></tr>
+<tr><td>企业工作台</td><td>多项目/多站点组合视图；团队成员权限；企业发票与对账；批量下单。</td><td><span class="tag o">☆ 二期</span></td></tr>
+</tbody>
+</table>
+
+<h3>3.2 供给方（飞手 / 服务商）端</h3>
+<table>
+<thead><tr><th style="width:22%">模块</th><th>功能点</th><th style="width:12%">优先级</th></tr></thead>
+<tbody>
+<tr><td>入驻与认证</td><td>极速入驻；执照/保险/设备资质上传；AI 自动核验 + 人工复核；数字信任凭证 + 二维码 ID。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>接单大厅</td><td>按位置/行业筛选任务；抢单/投标；任务卡（坐标、机型要求、航线、交付规格、报价）。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>作业执行</td><td>航线规划（航点/环绕/KML）；飞行前天气与空域提示；作业清单打卡；成果上传。</td><td><span class="tag o">☆ 二期</span></td></tr>
+<tr><td>钱包结算</td><td>收入钱包；快速提现（T+2）；账单明细；平台费透明展示（保留 90%+）。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>成长体系</td><td>作品集主页；等级与徽章；培训课程/在线考试；飞行小时兑换权益；社群。</td><td><span class="tag o">☆ 二期</span></td></tr>
+<tr><td>机队管理</td><td>设备台账；维护/电池健康；飞行日志与合规记录；多飞手团队排班。</td><td><span class="tag p">☆ 三期</span></td></tr>
+</tbody>
+</table>
+
+<h3>3.3 平台运营端</h3>
+<table>
+<thead><tr><th style="width:22%">模块</th><th>功能点</th><th style="width:12%">优先级</th></tr></thead>
+<tbody>
+<tr><td>审核中心</td><td>飞手资质/保险审核；内容与作品审核；纠纷仲裁工作台。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>交易风控</td><td>订单/资金监控；反欺诈、异常行为识别；提现审核。</td><td><span class="tag g">★ MVP</span></td></tr>
+<tr><td>运营增长</td><td>城市/行业运营位；优惠券与活动；SEO 落地页 CMS；数据看板（GMV、转化、留存）。</td><td><span class="tag o">☆ 二期</span></td></tr>
+<tr><td>内容与法规</td><td>分地区无人机法规库、天气/空域数据接入、帮助中心与 FAQ（兼作 GEO 语料）。</td><td><span class="tag o">☆ 二期</span></td></tr>
+<tr><td>开放平台</td><td>开放 API/Webhook；企业对接；第三方数据处理插件市场。</td><td><span class="tag p">☆ 三期</span></td></tr>
+</tbody>
+</table>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4"><span class="n">4</span>技术栈选型</h2>
+<p class="lead">选型原则：<b>成熟稳定、社区活跃、SEO/GEO 友好、前后端解耦、一套后端支撑 Web 与 App、可平滑从单体演进到微服务</b>。</p>
+
+<div class="layer">
+  <div class="lb">前端 Web<small>SEO/GEO 核心</small></div>
+  <div class="lc">
+    <p><b>Next.js 14+（App Router）+ React 18 + TypeScript</b>。采用 SSR/SSG/ISR 混合渲染：营销/落地/详情页走 SSG+ISR（利于 SEO/GEO），交易/工作台走 CSR/SSR。</p>
+    <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">shadcn/ui</span><span class="tag">TanStack Query</span><span class="tag">Zustand</span><span class="tag">MapLibre / Mapbox GL</span>
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">选 Next.js 而非纯 SPA（Vue/CRA）：原生 SSR/SSG + 元数据 API + 图片优化，是 SEO/GEO 的关键；地图用 MapLibre GL（开源）或高德/腾讯地图（国内合规）。</p>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">后端服务<small>API + 业务</small></div>
+  <div class="lc">
+    <p><b>NestJS（Node.js + TypeScript）为主，Go 承担高并发/计算密集服务</b>。前后端同语言（TS）降低协作成本；对外统一 REST + GraphQL（BFF）。</p>
+    <span class="tag">NestJS</span><span class="tag">Node.js</span><span class="tag">Go（Gin）</span><span class="tag">REST + OpenAPI</span><span class="tag">GraphQL (BFF)</span><span class="tag">gRPC（服务间）</span><span class="tag">Prisma / TypeORM</span>
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">备选：若团队偏 Java，可用 Spring Boot + Spring Cloud；偏 Python 可用 FastAPI（尤其 AI/影像处理服务）。推荐主栈 NestJS + Go 混合。</p>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">数据存储<small>多引擎</small></div>
+  <div class="lc">
+    <span class="tag g">PostgreSQL + PostGIS</span> 主库（含地理空间查询）
+    <span class="tag g">Redis</span> 缓存/会话/分布式锁
+    <span class="tag g">Elasticsearch</span> 搜索/接单大厅筛选
+    <span class="tag g">MongoDB</span> 非结构化（作品、日志、报告）
+    <span class="tag g">对象存储 OSS/S3</span> 影像/视频/3D 成果
+    <span class="tag g">ClickHouse</span> 数据看板/行为分析
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">PostGIS 是关键：地图选点、"附近飞手"、作业区计算全靠它。大文件成果走对象存储 + CDN。</p>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">异步 / 中间件<small>解耦削峰</small></div>
+  <div class="lc">
+    <span class="tag o">Kafka / RabbitMQ</span> 消息队列（订单事件、通知、结算）
+    <span class="tag o">BullMQ</span> 任务队列（影像处理、报告生成）
+    <span class="tag o">WebSocket / Socket.IO</span> 实时聊天与进度
+    <span class="tag o">定时任务 Cron</span> 对账、清算、SEO 页面重建
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">数据处理 / AI<small>差异化能力</small></div>
+  <div class="lc">
+    <span class="tag p">Python 微服务（FastAPI）</span>
+    <span class="tag p">OpenDroneMap / Pix4D SDK</span> 摄影测量建图
+    <span class="tag p">GDAL / Rasterio</span> 影像处理
+    <span class="tag p">PyTorch</span> 缺陷检测/异常识别
+    <span class="tag p">向量库（pgvector/Milvus）</span> 智能匹配与语义检索
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">影像拼接/3D 重建计算量大，独立成异步 Python 服务，GPU 弹性伸缩，结果回写对象存储。</p>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">基础设施<small>DevOps</small></div>
+  <div class="lc">
+    <span class="tag">Docker + Kubernetes</span><span class="tag">Nginx / APISIX 网关</span><span class="tag">GitLab CI / GitHub Actions</span><span class="tag">Terraform</span><span class="tag">Prometheus + Grafana</span><span class="tag">Loki / ELK 日志</span><span class="tag">Sentry</span><span class="tag">CDN</span>
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">初期可用 Docker Compose + 云主机快速上线，用户量上来后迁移 K8s。国内首选腾讯云/阿里云，出海用 AWS。</p>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lb">移动端 App<small>后期</small></div>
+  <div class="lc">
+    <p><b>React Native（Expo）为首选</b>：与 Web 端共享 TypeScript、状态管理与业务逻辑，团队复用度最高；性能敏感模块（地图、影像、飞控 SDK）用原生模块补强。</p>
+    <span class="tag">React Native + Expo</span><span class="tag">共享 API 层</span><span class="tag">DJI Mobile SDK（原生桥接）</span>
+    <p style="margin-top:8px;color:var(--sub);font-size:13.5px">备选 Flutter（性能与一致性更好，但与 Web 复用低）。详见第 8 节架构规划。</p>
+  </div>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5"><span class="n">5</span>系统架构设计</h2>
+<p class="lead">采用<strong>"模块化单体起步、按域可拆分微服务"</strong>的演进式架构：多端（Web/App/小程序/开放 API）经 API 网关 + BFF 接入，后端按业务域拆分，异步任务与数据处理独立伸缩。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <defs>
+    <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#0aa5a5"/></linearGradient>
+    <style>
+      .box{fill:#ffffff;stroke:#d8e0ec;stroke-width:1.4;rx:10}
+      .t{font-size:12.5px;fill:#1a2232}.ts{font-size:10.5px;fill:#5b6577}
+      .lbl{font-size:12px;fill:#12203a;font-weight:700}
+      .ln{stroke:#b9c6d8;stroke-width:1.3;fill:none}
+    </style>
+  </defs>
+
+  <!-- clients -->
+  <rect class="box" x="30" y="20" width="130" height="46" rx="10"/><text class="t" x="95" y="40" text-anchor="middle">Web (Next.js)</text><text class="ts" x="95" y="56" text-anchor="middle">SSR/SSG · SEO/GEO</text>
+  <rect class="box" x="185" y="20" width="130" height="46" rx="10"/><text class="t" x="250" y="40" text-anchor="middle">App (RN)</text><text class="ts" x="250" y="56" text-anchor="middle">iOS / Android</text>
+  <rect class="box" x="340" y="20" width="130" height="46" rx="10"/><text class="t" x="405" y="40" text-anchor="middle">小程序</text><text class="ts" x="405" y="56" text-anchor="middle">微信/H5</text>
+  <rect class="box" x="495" y="20" width="155" height="46" rx="10"/><text class="t" x="572" y="40" text-anchor="middle">开放 API / 企业</text><text class="ts" x="572" y="56" text-anchor="middle">Webhook · SDK</text>
+
+  <!-- gateway -->
+  <rect x="30" y="92" width="620" height="44" rx="10" fill="url(#gh)"/>
+  <text x="340" y="112" text-anchor="middle" font-size="13.5" fill="#fff" font-weight="700">API 网关 (APISIX/Nginx) + BFF · 鉴权 · 限流 · 路由 · 灰度</text>
+  <text x="340" y="128" text-anchor="middle" font-size="10.5" fill="#eaf2ff">REST / GraphQL / WebSocket</text>
+
+  <line class="ln" x1="95" y1="66" x2="95" y2="92"/><line class="ln" x1="250" y1="66" x2="250" y2="92"/>
+  <line class="ln" x1="405" y1="66" x2="405" y2="92"/><line class="ln" x1="572" y1="66" x2="572" y2="92"/>
+
+  <!-- services -->
+  <text class="lbl" x="30" y="168">业务服务层（按域拆分 · gRPC 互通）</text>
+  <g>
+    <rect class="box" x="30" y="180" width="146" height="52" rx="10"/><text class="t" x="103" y="202" text-anchor="middle">用户/认证服务</text><text class="ts" x="103" y="218" text-anchor="middle">RBAC · 资质核验</text>
+    <rect class="box" x="188" y="180" width="146" height="52" rx="10"/><text class="t" x="261" y="202" text-anchor="middle">订单/撮合服务</text><text class="ts" x="261" y="218" text-anchor="middle">AI 匹配 · 竞价</text>
+    <rect class="box" x="346" y="180" width="146" height="52" rx="10"/><text class="t" x="419" y="202" text-anchor="middle">交易/支付服务</text><text class="ts" x="419" y="218" text-anchor="middle">担保 · 钱包 · 清算</text>
+    <rect class="box" x="504" y="180" width="146" height="52" rx="10"/><text class="t" x="577" y="202" text-anchor="middle">IM/通知服务</text><text class="ts" x="577" y="218" text-anchor="middle">WebSocket · 推送</text>
+
+    <rect class="box" x="30" y="244" width="146" height="52" rx="10"/><text class="t" x="103" y="266" text-anchor="middle">地图/空域服务</text><text class="ts" x="103" y="282" text-anchor="middle">PostGIS · 天气法规</text>
+    <rect class="box" x="188" y="244" width="146" height="52" rx="10"/><text class="t" x="261" y="266" text-anchor="middle">成果/数据交付</text><text class="ts" x="261" y="282" text-anchor="middle">建图 · 报告 · 存储</text>
+    <rect class="box" x="346" y="244" width="146" height="52" rx="10"/><text class="t" x="419" y="266" text-anchor="middle">评价/信任服务</text><text class="ts" x="419" y="282" text-anchor="middle">评分 · 数字凭证</text>
+    <rect class="box" x="504" y="244" width="146" height="52" rx="10"/><text class="t" x="577" y="266" text-anchor="middle">运营/CMS/风控</text><text class="ts" x="577" y="282" text-anchor="middle">SEO 页 · 看板</text>
+  </g>
+  <line class="ln" x1="340" y1="136" x2="340" y2="180"/>
+
+  <!-- async -->
+  <rect x="30" y="316" width="620" height="52" rx="10" fill="#eef4ff" stroke="#d6e4ff"/>
+  <text class="lbl" x="46" y="338">异步中间件</text>
+  <text class="ts" x="46" y="356">Kafka/RabbitMQ 事件总线 · BullMQ 任务队列 · Redis 缓存/锁</text>
+  <rect class="box" x="470" y="326" width="170" height="32" rx="8"/><text class="t" x="555" y="346" text-anchor="middle">AI/影像处理 (Python·GPU)</text>
+  <line class="ln" x1="340" y1="296" x2="340" y2="316"/>
+
+  <!-- data -->
+  <text class="lbl" x="30" y="398">数据层</text>
+  <rect class="box" x="30" y="410" width="118" height="48" rx="10"/><text class="t" x="89" y="430" text-anchor="middle">PostgreSQL</text><text class="ts" x="89" y="446" text-anchor="middle">+ PostGIS</text>
+  <rect class="box" x="158" y="410" width="110" height="48" rx="10"/><text class="t" x="213" y="430" text-anchor="middle">Redis</text><text class="ts" x="213" y="446" text-anchor="middle">缓存/会话</text>
+  <rect class="box" x="278" y="410" width="122" height="48" rx="10"/><text class="t" x="339" y="430" text-anchor="middle">Elasticsearch</text><text class="ts" x="339" y="446" text-anchor="middle">搜索/筛选</text>
+  <rect class="box" x="410" y="410" width="110" height="48" rx="10"/><text class="t" x="465" y="430" text-anchor="middle">MongoDB</text><text class="ts" x="465" y="446" text-anchor="middle">日志/报告</text>
+  <rect class="box" x="530" y="410" width="120" height="48" rx="10"/><text class="t" x="590" y="430" text-anchor="middle">OSS/S3+CDN</text><text class="ts" x="590" y="446" text-anchor="middle">影像/3D</text>
+  <line class="ln" x1="340" y1="368" x2="340" y2="410"/>
+
+  <!-- infra -->
+  <rect x="30" y="480" width="620" height="52" rx="10" fill="#f3ebff" stroke="#e2d3ff"/>
+  <text class="lbl" x="46" y="502">基础设施</text>
+  <text class="ts" x="46" y="520">Docker + Kubernetes · CI/CD · Prometheus/Grafana 监控 · ELK 日志 · Sentry · Terraform IaC</text>
+</svg>
+<figcaption>图 1 · 无人机接单平台整体系统架构（演进式：模块化单体 → 域微服务）</figcaption>
+</figure>
+
+<h3>5.1 架构关键决策</h3>
+<div class="grid">
+  <div class="feat"><h4><span class="ic">🧩</span>演进式拆分</h4><p>一期用 NestJS 模块化单体（monorepo，按域分 module），流量增长后按订单/支付/数据交付先行拆分为独立服务，避免过早微服务化的运维负担。</p></div>
+  <div class="feat"><h4><span class="ic">🔀</span>BFF 聚合层</h4><p>Web/App 各自的数据形态不同，用 BFF（GraphQL/REST）聚合裁剪，前端一次请求拿全，减少 App 端弱网往返。</p></div>
+  <div class="feat"><h4><span class="ic">📍</span>地理空间优先</h4><p>PostGIS 承载"附近飞手""作业区覆盖"等空间查询；ES 承载多条件接单筛选；两者配合支撑撮合。</p></div>
+  <div class="feat"><h4><span class="ic">⚡</span>计算与交易分离</h4><p>影像拼接/3D 重建等重计算走独立 Python + GPU 异步集群，与交易主链路解耦，互不影响稳定性。</p></div>
+</div>
+
+<h3>5.2 代码组织（Monorepo）</h3>
+<div class="card">
+<pre style="margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;color:#213">drone-platform/            <span style="color:#888"># pnpm + Turborepo Monorepo</span>
+├─ apps/
+│  ├─ web/                  <span style="color:#888"># Next.js（Web，SEO/GEO）</span>
+│  ├─ admin/                <span style="color:#888"># 运营后台（Next.js/Vite）</span>
+│  ├─ mobile/               <span style="color:#888"># React Native（后期 App）</span>
+│  └─ api/                  <span style="color:#888"># NestJS 后端（模块化单体）</span>
+├─ services/
+│  ├─ processing/           <span style="color:#888"># Python 影像/AI 处理服务</span>
+│  └─ matching/             <span style="color:#888"># Go 高并发撮合服务</span>
+├─ packages/
+│  ├─ shared-types/         <span style="color:#888"># 前后端/App 共享 TS 类型</span>
+│  ├─ ui/                   <span style="color:#888"># 共享设计系统组件</span>
+│  ├─ api-client/           <span style="color:#888"># 自动生成的 API SDK（供 Web+App）</span>
+│  └─ config/               <span style="color:#888"># ESLint/TS/Tailwind 共享配置</span>
+└─ infra/                   <span style="color:#888"># Docker/K8s/Terraform</span></pre>
+</div>
+<div class="note ok"><b>App 基础在此打好：</b>把类型定义、API 客户端、业务校验、设计系统抽到 <code>packages/</code> 共享层，Web 与 App 直接复用。后期开发 App 时只需实现 UI 与原生桥接，业务逻辑零重写。</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6"><span class="n">6</span>数据库与核心数据模型</h2>
+<p class="lead">以 PostgreSQL 为主库，核心域表如下（简化版），空间字段用 PostGIS <code>geography</code> 类型。</p>
+<table>
+<thead><tr><th style="width:20%">实体</th><th>关键字段</th><th style="width:22%">说明</th></tr></thead>
+<tbody>
+<tr><td><b>users</b></td><td>id, role(client/pilot/admin), phone, email, name, avatar, status, created_at</td><td>统一账号，多角色</td></tr>
+<tr><td><b>pilot_profiles</b></td><td>user_id, license_no, license_verified, insurance_amount, skills[], equipment[], service_area(geography), rating, level, wallet_balance</td><td>飞手扩展档案 + 空间服务范围</td></tr>
+<tr><td><b>orders</b></td><td>id, client_id, category, title, location(geography), budget, deadline, deliverables, status(draft/open/matched/working/delivered/closed)</td><td>需求订单，含作业坐标</td></tr>
+<tr><td><b>bids</b></td><td>id, order_id, pilot_id, price, message, status</td><td>飞手报价/投标</td></tr>
+<tr><td><b>transactions</b></td><td>id, order_id, amount, fee, escrow_status(held/released/refunded), payout_status</td><td>担保交易与清算</td></tr>
+<tr><td><b>deliverables</b></td><td>id, order_id, type(2d/3d/thermal/video/report), storage_url, meta(jsonb)</td><td>成果，大文件走 OSS</td></tr>
+<tr><td><b>reviews</b></td><td>id, order_id, from_id, to_id, score, tags[], content</td><td>双向评价</td></tr>
+<tr><td><b>trust_credentials</b></td><td>id, pilot_id, type, issued_at, qr_token, verify_url</td><td>数字信任凭证 + 二维码核验</td></tr>
+<tr><td><b>seo_pages</b></td><td>id, slug, city, category, title, content(jsonb), schema_json, updated_at</td><td>程序化落地页 CMS（SEO/GEO）</td></tr>
+</tbody>
+</table>
+<div class="note"><b>典型空间查询：</b>"查找订单 5 公里内、具备热成像资质、评分≥4.5 的飞手" → PostGIS <code>ST_DWithin(service_area, order.location, 5000)</code> + ES 技能/评分过滤，撮合服务合并排序。</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7"><span class="n">7</span>SEO 与 GEO 优化方案</h2>
+<p class="lead">SEO（传统搜索排名）与 GEO（Generative Engine Optimization，让内容被 AI 答案引擎引用）双线并行。地理相关业务还叠加 <b>Geo/本地 SEO</b>——三者协同，最大化可见性。</p>
+
+<h3>7.1 技术型 SEO（渲染与性能）</h3>
+<div class="grid">
+  <div class="feat"><h4><span class="ic">🖥️</span>SSR/SSG/ISR</h4><p>营销页、城市落地页、飞手主页、成功案例用 SSG+ISR 预渲染，首屏 HTML 完整可爬取；交易页 CSR。</p></div>
+  <div class="feat"><h4><span class="ic">🏷️</span>元数据体系</h4><p>Next.js Metadata API 动态生成 title/description/OG/Twitter Card；每页唯一 canonical；多语言 hreflang。</p></div>
+  <div class="feat"><h4><span class="ic">🧬</span>结构化数据</h4><p>JSON-LD：<code>LocalBusiness</code>/<code>Service</code>/<code>Offer</code>/<code>FAQPage</code>/<code>Review</code>/<code>BreadcrumbList</code>，与页面内容严格一致。</p></div>
+  <div class="feat"><h4><span class="ic">⚡</span>Core Web Vitals</h4><p>图片 next/image 懒加载与 AVIF/WebP；LCP&lt;2.5s；CDN 边缘缓存；代码分割；&lt;3s 加载。</p></div>
+  <div class="feat"><h4><span class="ic">🗺️</span>站点地图/爬虫</h4><p>自动生成 sitemap.xml（分片）、robots.txt；结构化面包屑与内链矩阵。</p></div>
+  <div class="feat"><h4><span class="ic">🤖</span>放行 AI 爬虫</h4><p>robots 放行 <code>GPTBot</code>/<code>PerplexityBot</code>/<code>Google-Extended</code> 等，避免在生成式搜索中隐身。</p></div>
+</div>
+
+<h3>7.2 内容 / 程序化 SEO（规模化流量）</h3>
+<ul>
+  <li><b>"城市 × 行业"落地页矩阵</b>：如「上海房产无人机航拍」「深圳光伏电站巡检飞手」——由 <code>seo_pages</code> CMS + 模板批量生成，覆盖数千长尾词（对标 ProShoot/Droners.io）。</li>
+  <li><b>每页人工差异化</b>：模板化没问题，但每页保留 400–800 字基础内容 + 3 个本地差异点（本地案例、地方法规、真实照片），避免重复内容被降权。</li>
+  <li><b>知识内容中心</b>：无人机法规、行业应用指南、价格科普、飞手教程——沉淀权威内容，兼作外链诱饵与 GEO 语料。</li>
+  <li><b>飞手/案例 UGC</b>：飞手作品集页、完成项目案例页天然产生大量可索引长尾页面。</li>
+</ul>
+
+<h3>7.3 GEO — 生成式引擎优化</h3>
+<div class="note warn"><b>核心认知：</b>GEO 没有"魔法标签"一键开关。AI 答案引擎（ChatGPT、文心、Perplexity、Google AI Overviews）优先引用<strong>可爬取、结构清晰、有权威、能直接回答问题</strong>的内容。</div>
+<div class="grid">
+  <div class="feat"><h4><span class="ic">💬</span>可引用段落</h4><p>每个关键页在首段给出 40–60 字"结论式首句"，短小、含数据/时间点，方便 AI 抽取直接引用。</p></div>
+  <div class="feat"><h4><span class="ic">❓</span>问答式结构</h4><p>清晰 H 标签 + 步骤化 + FAQ；针对真实用户意图（"XX 市航拍多少钱""怎么找持证飞手"）直接作答 + FAQPage schema。</p></div>
+  <div class="feat"><h4><span class="ic">📊</span>数据可视化投喂</h4><p>用表格呈现"服务城市数/完成订单/好评率/均价"，结构化数据更易被 RAG 检索与引用。</p></div>
+  <div class="feat"><h4><span class="ic">🏆</span>权威与被引</h4><p>行业媒体、地方新闻、合作机构外链与提及；E-E-A-T：作者署名、资质、引用权威来源。</p></div>
+  <div class="feat"><h4><span class="ic">🔁</span>多平台分发</h4><p>知乎、公众号、垂直媒体同步发布，提升 AI 抓取偏好平台上的曝光与被引率。</p></div>
+  <div class="feat"><h4><span class="ic">🔍</span>跨引擎审计</h4><p>每月在 ChatGPT/AI Overviews/Perplexity 查询核心服务词，记录品牌/页面是否被引、排位，迭代优化。</p></div>
+</div>
+
+<h3>7.4 Geo / 本地 SEO（地理可见性）</h3>
+<ul>
+  <li><b>NAP 一致</b>：名称-地址-电话在全网目录保持一致；接入百度地图/高德/腾讯地图商户，海外接 Google Business Profile。</li>
+  <li><b>地理结构化</b>：城市落地页嵌 <code>GeoCoordinates</code> + 地图；媒体地理标签（经纬度）。</li>
+  <li><b>本地口碑</b>：引导真实评价（含城市+服务关键词），48 小时内回复；稳定增长优于突增。</li>
+  <li><b>本地长尾词</b>：口语化、含地标（"陆家嘴附近航拍"），转化率显著高于泛词。</li>
+</ul>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8"><span class="n">8</span>移动端 App 架构规划（提前打基础）</h2>
+<p class="lead">从第一天起，Web 与 App 就共享<strong>后端 API、TypeScript 类型、业务校验、设计系统</strong>，App 开发时业务逻辑几乎零重写。</p>
+
+<figure class="figure">
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <defs><style>
+    .b{fill:#fff;stroke:#d8e0ec;stroke-width:1.4}.tt{font-size:12.5px;fill:#1a2232}
+    .tts{font-size:10.5px;fill:#5b6577}.ll{stroke:#b9c6d8;stroke-width:1.3;fill:none}
+    .hd{font-size:12px;fill:#12203a;font-weight:700}
+  </style>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#0aa5a5"/></linearGradient></defs>
+
+  <rect class="b" x="40" y="20" width="180" height="54" rx="10"/><text class="tt" x="130" y="42" text-anchor="middle">Web 端</text><text class="tts" x="130" y="60" text-anchor="middle">Next.js / React</text>
+  <rect class="b" x="250" y="20" width="180" height="54" rx="10"/><text class="tt" x="340" y="42" text-anchor="middle">移动 App</text><text class="tts" x="340" y="60" text-anchor="middle">React Native + Expo</text>
+  <rect class="b" x="460" y="20" width="180" height="54" rx="10"/><text class="tt" x="550" y="42" text-anchor="middle">微信小程序</text><text class="tts" x="550" y="60" text-anchor="middle">Taro（可选）</text>
+
+  <rect x="40" y="100" width="600" height="60" rx="12" fill="#eef4ff" stroke="#d6e4ff"/>
+  <text class="hd" x="60" y="126">共享层 packages/（一次编写，三端复用）</text>
+  <text class="tts" x="60" y="146">shared-types（TS 类型） · api-client（API SDK） · validation（业务校验） · ui（设计令牌/组件规范）</text>
+  <line class="ll" x1="130" y1="74" x2="130" y2="100"/><line class="ll" x1="340" y1="74" x2="340" y2="100"/><line class="ll" x1="550" y1="74" x2="550" y2="100"/>
+
+  <rect x="40" y="186" width="600" height="44" rx="10" fill="url(#g2)"/>
+  <text x="340" y="213" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">统一后端 API 网关（REST + GraphQL BFF + WebSocket）</text>
+  <line class="ll" x1="340" y1="160" x2="340" y2="186"/>
+
+  <rect class="b" x="250" y="252" width="180" height="34" rx="9"/><text class="tt" x="340" y="273" text-anchor="middle">DJI Mobile SDK（原生桥）</text>
+  <line class="ll" x1="340" y1="230" x2="340" y2="252"/>
+</svg>
+<figcaption>图 2 · 多端共享架构：Web / App / 小程序共用后端与业务层</figcaption>
+</figure>
+
+<h3>8.1 技术选型对比</h3>
+<table>
+<thead><tr><th style="width:16%">方案</th><th>优势</th><th>劣势</th><th style="width:14%">结论</th></tr></thead>
+<tbody>
+<tr><td><b>React Native + Expo</b></td><td>与 Web 同为 React/TS，业务/类型/校验高度复用；生态成熟；热更新；DJI SDK 可原生桥接。</td><td>极致性能/复杂动画略逊原生；地图与影像需原生模块补强。</td><td><span class="tag g">✅ 推荐</span></td></tr>
+<tr><td>Flutter</td><td>UI 一致性与性能优秀；渲染自绘。</td><td>Dart 与 Web 技术栈割裂，业务无法复用；团队需额外学习。</td><td><span class="tag o">备选</span></td></tr>
+<tr><td>原生 iOS/Android</td><td>性能与体验天花板；对飞控 SDK 支持最佳。</td><td>两端双倍成本；与 Web 零复用；迭代慢。</td><td><span class="tag">仅特定模块</span></td></tr>
+</tbody>
+</table>
+
+<h3>8.2 为 App 提前预留（关键）</h3>
+<ul>
+  <li><b>API 优先设计</b>：所有能力先以 API 暴露，Web 只是 API 的第一个消费者；App 是第二个。杜绝把业务逻辑写进 Web 页面。</li>
+  <li><b>无状态认证</b>：JWT + Refresh Token（而非仅 Cookie Session），天然适配 App 与多端。</li>
+  <li><b>统一推送抽象</b>：通知服务抽象化，Web 用 WebSocket/Web Push，App 接 APNs/FCM/厂商推送，接口一致。</li>
+  <li><b>设计系统令牌化</b>：颜色/间距/字体以 design tokens 定义，Web（Tailwind）与 App（RN）共用同一套令牌。</li>
+  <li><b>飞控能力预埋</b>：作业执行涉及 DJI Mobile SDK，仅 App/原生可用；架构上将"作业执行"设为独立模块，Web 端降级为查看，App 端启用飞控。</li>
+  <li><b>离线与弱网</b>：App 端接单/上传考虑离线缓存与断点续传，API 设计支持幂等与分片上传。</li>
+</ul>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9"><span class="n">9</span>安全 · 合规 · 支付</h2>
+<div class="grid">
+  <div class="feat"><h4><span class="ic">🔐</span>身份与权限</h4><p>JWT + RBAC 多角色；关键操作二次验证；OAuth 第三方登录；接口签名与限流防刷。</p></div>
+  <div class="feat"><h4><span class="ic">💳</span>担保支付</h4><p>接入微信/支付宝/银联（出海用 Stripe）；资金托管账户；里程碑放款；对账清算；退款与仲裁。</p></div>
+  <div class="feat"><h4><span class="ic">🪪</span>资质合规</h4><p>飞手执照/保险 OCR + 人工核验；数字信任凭证 + 二维码核验；分地区无人机法规与空域校验。</p></div>
+  <div class="feat"><h4><span class="ic">🛡️</span>数据安全</h4><p>传输 TLS、敏感字段加密存储；影像成果访问签名 URL；操作审计日志；等保 2.0 / GDPR 预留。</p></div>
+  <div class="feat"><h4><span class="ic">🚫</span>风控反欺诈</h4><p>异常订单/资金监控；设备指纹；提现风控；内容与作品审核（人工 + 机审）。</p></div>
+  <div class="feat"><h4><span class="ic">📜</span>飞行合规</h4><p>作业前空域/禁飞区/天气校验；实名与飞行记录留存，满足民航监管要求。</p></div>
+</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10"><span class="n">10</span>开发路线图与里程碑</h2>
+<p class="lead">分四期推进，Web 先行、App 承接，每期都有可上线成果。</p>
+<div class="card">
+  <div class="phase"><h4 style="margin:0">第一期 · MVP 交易闭环（1–3 个月）</h4>
+    <p style="margin:4px 0;color:var(--sub)">用户/认证 + 飞手认证 + 发单 + AI 匹配/竞价 + 担保支付 + IM + 评价；Web SSR/SSG 骨架 + SEO 基建 + 城市落地页模板。<b>目标：跑通"发单→接单→交付→结算"。</b></p></div>
+  <div class="phase"><h4 style="margin:0">第二期 · 数据交付 + 增长（3–6 个月）</h4>
+    <p style="margin:4px 0;color:var(--sub)">成果上传/在线查看/标注/报告；企业工作台；运营后台 + CMS；程序化 SEO 矩阵放量 + GEO 内容中心；数据看板。</p></div>
+  <div class="phase"><h4 style="margin:0">第三期 · 移动 App 上线（6–9 个月）</h4>
+    <p style="margin:4px 0;color:var(--sub)">React Native App（iOS/Android）复用共享层；推送、离线上传；飞手作业执行 + DJI SDK 原生桥接；小程序（可选）。</p></div>
+  <div class="phase"><h4 style="margin:0">第四期 · 智能化 + 生态（9–12 个月+）</h4>
+    <p style="margin:4px 0;color:var(--sub)">AI 影像建图/缺陷检测；机队管理；开放 API/插件市场；多语言多币种出海；微服务化拆分与弹性扩容。</p></div>
+</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11"><span class="n">11</span>部署运维与成本估算</h2>
+<h3>11.1 环境与部署</h3>
+<ul>
+  <li><b>三套环境</b>：dev / staging / prod；CI/CD 自动化测试 + 构建 + 灰度发布。</li>
+  <li><b>初期</b>：云主机 + Docker Compose 快速上线，成本可控；<b>成长期</b>：迁移 Kubernetes 弹性伸缩。</li>
+  <li><b>云厂商</b>：国内腾讯云/阿里云（备案、地图、支付合规）；出海 AWS。CDN 加速影像/静态资源。</li>
+  <li><b>可观测</b>：Prometheus + Grafana 指标、Loki/ELK 日志、Sentry 异常、链路追踪。</li>
+</ul>
+<h3>11.2 团队与成本（参考）</h3>
+<table>
+<thead><tr><th>阶段</th><th>建议团队</th><th>基础设施月成本（参考）</th></tr></thead>
+<tbody>
+<tr><td>MVP</td><td>全栈 2 + 前端 1 + 后端 1 + 产品/设计 1 + 测试 1</td><td>￥3,000–8,000（单机/小集群 + OSS + CDN）</td></tr>
+<tr><td>成长期</td><td>+ 数据/AI 1 + 运维 1 + 运营 1</td><td>￥1–3 万（K8s 集群 + GPU 按需 + 数据库高可用）</td></tr>
+<tr><td>规模化</td><td>按域拆分小组，10–20 人</td><td>￥3 万+（弹性伸缩，随 GMV 增长）</td></tr>
+</tbody>
+</table>
+<div class="note ok"><b>落地建议：</b>先以"模块化单体 + Next.js SSG 城市落地页"低成本验证交易闭环与 SEO/GEO 流量，用数据驱动决定微服务拆分与 App 投入节奏，避免过度设计。</div>
+
+<div class="divider"></div>
+<div class="foot">
+  无人机接单平台网站建设项目 · 建站说明书 v1.0 · 2026-07-25<br>
+  调研样本：Zeitview、Droners.io、Drone People、ProShoot、DroneDeploy、Propeller、FlytBase、大疆飞服、空翼智联等全球 Top 20 平台<br>
+  本说明书为可执行技术蓝图，具体实现可依团队情况微调。
+</div>
+
+</div>
+</body>
+</html>
