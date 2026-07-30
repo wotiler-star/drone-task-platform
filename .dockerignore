@@ -1,0 +1,22 @@
+# 依赖与构建产物（容器内会重新 npm ci / build，不要带进去）
+node_modules
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/coverage
+
+# 版本控制与本地状态
+.git
+.gitignore
+.workbuddy
+
+# 环境变量（构建期由 Dockerfile ENV / compose 注入）
+.env
+.env.*
+!.env.example
+
+# 日志与临时
+*.log
+npm-debug.log*
+.DS_Store

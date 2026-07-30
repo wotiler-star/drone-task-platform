@@ -74,6 +74,24 @@ npm run build:web
 npm run build:api
 ```
 
+## 容器化部署（Docker Compose 一键起）
+
+仓库已包含 `apps/web/Dockerfile`、`apps/api/Dockerfile`、`deploy/nginx.conf` 与更新后的 `docker-compose.yml`，可一键把整套（前端 + 后端 + 反向代理）跑起来：
+
+```bash
+# 1) 安装 Docker 与 Docker Compose v2
+# 2)（可选）启用 PostGIS：取消 docker-compose.yml 中 api 服务的 DATABASE_URL 注释
+# 3) 构建并启动
+docker compose up -d --build
+# 4) 访问 http://<服务器IP>:8080 （Nginx 入口：/ 走前端，/api 走后端）
+```
+
+要点：
+- 前端在构建期内联 `NEXT_PUBLIC_USE_API=true` 与 `NEXT_PUBLIC_API_URL=/api`；Nginx 把 `/api/*` 去前缀转发到 `api:3001`，浏览器走同源、无需 CORS。
+- 未配置 `DATABASE_URL` 时，后端自动降级为内存数据（含种子），平台照常可用；配置 PostGIS 后「附近飞手」等空间能力生效。
+- 高德地图：复制 `.env.example` 为 `.env` 并在**前端构建前**设置 `NEXT_PUBLIC_AMAP_KEY` / `NEXT_PUBLIC_AMAP_SECURITY_CODE`；留空则使用 Leaflet + OpenStreetMap 兜底底图。
+- 仅前端上 Vercel / 静态 Node 主机：`NEXT_PUBLIC_USE_API=true`、`NEXT_PUBLIC_API_URL=<后端地址>`，再 `next build && next start`。
+
 ## App 基础（为移动端预留）
 
 `packages/shared` 同时被 Web 与未来的 **React Native + Expo** App 复用：
