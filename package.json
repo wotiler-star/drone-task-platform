@@ -10,6 +10,7 @@
   "scripts": {
     "dev:web": "npm run dev --workspace=@drone/web",
     "dev:api": "npm run dev --workspace=@drone/api",
+    "build": "turbo run build",
     "build:web": "npm run build --workspace=@drone/web",
     "build:api": "npm run build --workspace=@drone/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
